@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — Web Riêng Của Bạn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <audio id="bgm" preload="metadata" loop></audio>
+
+  <!-- LOCK SCREEN -->
+  <section class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-title">✦ MERRY CHRISTMAS ✦</div>
+      <div class="lock-grid">
+        <div class="lock-photo">
+          <img id="lockPhoto" alt="Ảnh màn hình khóa" />
+        </div>
+        <div class="keypad-wrap">
+          <div class="pin-display" id="pinDisplay"></div>
+          <div class="keys">
+            <button class="key-btn" data-k="1">1</button>
+            <button class="key-btn" data-k="2">2</button>
+            <button class="key-btn" data-k="3">3</button>
+            <button class="key-btn" data-k="4">4</button>
+            <button class="key-btn" data-k="5">5</button>
+            <button class="key-btn" data-k="6">6</button>
+            <button class="key-btn" data-k="7">7</button>
+            <button class="key-btn" data-k="8">8</button>
+            <button class="key-btn" data-k="9">9</button>
+            <button class="key-btn clr" id="btnClear">Xóa</button>
+            <button class="key-btn" data-k="0">0</button>
+            <button class="key-btn ok" id="btnUnlock">Mở</button>
+          </div>
+          <div class="lock-hint" id="lockHint">Nhập mã PIN để mở quà</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SCENE -->
+  <main class="scene">
+    <header class="topbar">
+      <div class="badge" id="sceneTitle">🎄 Quà Giáng Sinh</div>
+      <div class="actions">
+        <button class="btn" id="btnMusic">♪ Bật nhạc</button>
+        <button class="btn" id="btnOpenSettings">Tùy chỉnh</button>
+        <button class="btn" id="btnLockAgain">Khóa lại</button>
+      </div>
+    </header>
+
+    <section class="stage">
+      <div class="tree-wrap" id="treeWrap">
+        <div class="star">★</div>
+        <div class="tier tier-1"></div>
+        <div class="tier tier-2"></div>
+        <div class="tier tier-3"></div>
+        <div class="trunk"></div>
+      </div>
+      <div class="ground"></div>
+    </section>
+
+    <div class="letters-dock" id="lettersDock"></div>
+
+    <div class="snowman-wrap" id="snowmanWrap" title="Bấm để đổi lời chào">
+      <div class="bubble" id="snowmanBubble">Có ai đang ở đây hả?</div>
+      <div class="snowman">
+        <div class="snow-head"></div>
+        <div class="scarf"></div>
+        <div class="snow-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LETTER MODAL -->
+  <div class="modal-backdrop" id="letterModal">
+    <div class="letter-card">
+      <div class="letter-header">
+        <div class="letter-title" id="letterTitle">MERRY CHRISTMAS</div>
+        <button class="m-btn" id="closeLetter">✕</button>
+      </div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="strip" id="photoStrip"></div>
+      <div class="modal-footer">
+        <button class="m-btn" id="prevLetter">← Thư trước</button>
+        <button class="m-btn primary" id="nextLetter">Thư tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="letter-card">
+      <div class="letter-header">
+        <div class="letter-title">TÙY CHỈNH WEB RIÊNG</div>
+        <button class="m-btn" id="closeSettings">✕</button>
+      </div>
+      <div class="settings-grid">
+        <label>Tiêu đề trang
+          <input id="cfgTitle" type="text" />
+        </label>
+        <label>Mã PIN mở khóa
+          <input id="cfgPin" type="text" maxlength="6" />
+        </label>
+        <label>Ảnh màn hình khóa (URL hoặc file)
+          <input id="cfgLockPhoto" type="text" />
+          <input id="fileLockPhoto" type="file" accept="image/*" />
+        </label>
+        <label>5 ảnh trang trí & album (mỗi dòng 1 link/đường dẫn)
+          <textarea id="cfgPhotos" rows="5"></textarea>
+        </label>
+        <label>Đường dẫn nhạc MP3 (hoặc chọn file MP3 bên dưới)
+          <input id="cfgMusic" type="text" />
+          <input id="fileMusic" type="file" accept="audio/mpeg,audio/mp3" />
+        </label>
+        <label>Lời thoại người tuyết (mỗi dòng 1 câu)
+          <textarea id="cfgBubbles" rows="3"></textarea>
+        </label>
+        <label>Thư 1 (Tiêu đề | Nội dung)
+          <input id="cfgLetter1" type="text" />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="m-btn" id="btnResetCfg">Mặc định</button>
+        <button class="m-btn primary" id="btnSaveCfg">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
